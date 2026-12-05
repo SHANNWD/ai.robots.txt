@@ -141,6 +141,18 @@ class TestUserAgentPatternGeneration(unittest.TestCase):
                 self.assertIsNone(pattern.search(ua))
 
 
+class TestGenericCodeUserAgent(unittest.TestCase):
+    def test_gitlab_vscode_user_agents_are_not_blocked(self):
+        pattern = re.compile(list_to_pcre({"Code": {}, "ClaudeBot": {}}), re.IGNORECASE)
+        for agent in (
+            "vs-code-gitlab-workflow/6.81.0 VSCode/1.123.0 Node.js/24.15.0",
+            "git/2.54.0.windows.1 vscode/1.123.0 (Visual Studio Code)",
+        ):
+            with self.subTest(agent=agent):
+                self.assertIsNone(pattern.search(agent))
+        self.assertIsNotNone(pattern.search("ClaudeBot/1.0"))
+
+
 class TestNginxConfigGeneration(unittest.TestCase, RobotsUnittestExtensions):
     maxDiff = 8192
 
