@@ -204,7 +204,9 @@ def list_to_pcre(robots_json):
             pattern = pattern.replace(fr"\{c}", c)
         return pattern
 
-    exact_agents = "|".join(map(escape, robots_json))
+    # A generic token such as Spider appears in ordinary unrelated user agents.
+    # Keep its robots.txt directive, but do not use it as an HTTP-wide block condition.
+    exact_agents = "|".join(map(escape, (name for name in robots_json if name != "Spider")))
     return f"\\b({exact_agents})\\b"
 
 
