@@ -141,6 +141,13 @@ class TestUserAgentPatternGeneration(unittest.TestCase):
                 self.assertIsNone(pattern.search(ua))
 
 
+class TestGenericSpiderUserAgent(unittest.TestCase):
+    def test_unrelated_clients_are_not_blocked(self):
+        pattern = re.compile(list_to_pcre({"Spider": {}, "ClaudeBot": {}}), re.IGNORECASE)
+        self.assertIsNone(pattern.search("Friendly spider indexing example.com"))
+        self.assertIsNotNone(pattern.search("ClaudeBot/1.0"))
+
+
 class TestNginxConfigGeneration(unittest.TestCase, RobotsUnittestExtensions):
     maxDiff = 8192
 
